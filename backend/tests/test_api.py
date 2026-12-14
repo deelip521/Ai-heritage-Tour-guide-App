@@ -29,6 +29,14 @@ def test_health_and_ai_status():
     assert res.status_code == 200
     assert res.json()["status"] == "ok"
 
+    info_res = client.get("/api/info")
+    assert info_res.status_code == 200
+    assert info_res.json()["status"] == "operational"
+
+    spa_res = client.get("/explore")
+    assert spa_res.status_code == 200
+    assert "Heritage Guide" in spa_res.text
+
     ai_res = client.get("/api/ai/status")
     assert ai_res.status_code == 200
     data = ai_res.json()

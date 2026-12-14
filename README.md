@@ -95,8 +95,14 @@ npm run build
 
 ---
 
-## Public Deployment (Render + Vercel)
+## Public Deployment (One-Click Unified Deploy on Render)
 
-1. **Backend on Render**: Use the included [render.yaml](render.yaml) Blueprint (connects FastAPI + managed PostgreSQL). Set `GEMINI_API_KEY`, `ADMIN_PASSWORD`, and update `CORS_ORIGINS` to your deployed Vercel URL.
-2. **Frontend on Vercel**: Import the repository on Vercel with **Root Directory** = `frontend`, **Build Command** = `npm run build`, **Output Directory** = `dist`, and environment variable `VITE_API_URL` pointing to your Render API URL. SPA route rewrites are preconfigured in [frontend/vercel.json](frontend/vercel.json).
+Because the FastAPI backend serves the compiled React SPA (`frontend/dist`) and `/api/*` from the same origin via the multi-stage [Dockerfile](Dockerfile), you can deploy **both frontend + backend + PostgreSQL** in **one deploy**:
+
+1. On [render.com](https://render.com), click **New + → Blueprint** and select `deelip521/Ai-heritage-Tour-guide-App`.
+2. Render automatically reads [render.yaml](render.yaml) to provision both `heritage-guide-db` (PostgreSQL) and `heritage-guide` (Docker web service).
+3. Fill in `GEMINI_API_KEY` (optional—leave blank for Demo Mode) and `ADMIN_PASSWORD`, then click **Apply**.
+
+*(Alternatively, you can still deploy `frontend/` separately on Vercel using [frontend/vercel.json](frontend/vercel.json) with `VITE_API_URL` pointing to your backend.)*
+
 

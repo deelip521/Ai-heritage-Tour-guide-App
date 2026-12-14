@@ -6,16 +6,12 @@ databases:
 
 services:
   - type: web
-    name: heritage-guide-api
-    runtime: python
+    name: heritage-guide
+    runtime: docker
     plan: free
-    rootDir: backend
-    buildCommand: pip install -r requirements.txt
-    startCommand: uvicorn main:app --host 0.0.0.0 --port $PORT
+    dockerfilePath: ./Dockerfile
     healthCheckPath: /health
     envVars:
-      - key: PYTHON_VERSION
-        value: 3.12.8
       - key: APP_ENV
         value: production
       - key: DEBUG
@@ -28,8 +24,6 @@ services:
           property: connectionString
       - key: GEMINI_API_KEY
         sync: false
-      - key: CORS_ORIGINS
-        value: https://ai-heritage-tour-guide-app.vercel.app
       - key: ADMIN_EMAIL
         value: admin@heritageguide.in
       - key: ADMIN_PASSWORD

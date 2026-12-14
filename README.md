@@ -92,3 +92,11 @@ cd backend
 cd frontend
 npm run build
 ```
+
+---
+
+## Public Deployment (Render + Vercel)
+
+1. **Backend on Render**: Use the included [render.yaml](render.yaml) Blueprint (connects FastAPI + managed PostgreSQL). Set `GEMINI_API_KEY`, `ADMIN_PASSWORD`, and update `CORS_ORIGINS` to your deployed Vercel URL.
+2. **Frontend on Vercel**: Import the repository on Vercel with **Root Directory** = `frontend`, **Build Command** = `npm run build`, **Output Directory** = `dist`, and environment variable `VITE_API_URL` pointing to your Render API URL. SPA route rewrites are preconfigured in [frontend/vercel.json](frontend/vercel.json).
+

@@ -1,0 +1,30 @@
+# Python
+backend/.venv/
+.venv/
+__pycache__/
+*.py[cod]
+*.pyo
+.pytest_cache/
+*.egg-info/
+
+# Environment & Secrets
+.env
+backend/.env
+frontend/.env
+*.local
+
+# Database runtime files (auto-created & seeded on backend startup)
+backend/data/*.db
+backend/data/*.sqlite*
+*.db
+
+# Node & Frontend build
+frontend/node_modules/
+node_modules/
+frontend/dist/
+dist/
+
+# Logs & OS files
+*.log
+.DS_Store
+Thumbs.db

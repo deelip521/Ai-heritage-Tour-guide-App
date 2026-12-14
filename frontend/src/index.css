@@ -1,0 +1,50 @@
+@import "tailwindcss";
+@import "leaflet/dist/leaflet.css";
+
+@layer base {
+  :root {
+    --bg-parchment: #faf6ee;
+    --bg-sand: #f3ece0;
+    --bg-card: #ffffff;
+    --text-charcoal: #231f1b;
+    --text-muted: #5e544a;
+    --accent-gold: #b8862d;
+    --accent-gold-dark: #94681c;
+    --accent-terracotta: #a64b2a;
+    --accent-brown: #7b5e47;
+    --border-warm: #e6dccb;
+  }
+
+  body {
+    background-color: var(--bg-parchment);
+    color: var(--text-charcoal);
+    font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+  }
+
+  h1, h2, h3, .font-serif-display {
+    font-family: 'Cormorant Garamond', Georgia, serif;
+  }
+}
+
+/* Custom subtle scrollbars */
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+::-webkit-scrollbar-track {
+  background: #f3ece0;
+}
+::-webkit-scrollbar-thumb {
+  background: #cbbba2;
+  border-radius: 9999px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: #a58f70;
+}
+
+/* Ensure Leaflet map tiles and controls align cleanly */
+.leaflet-container {
+  font-family: 'Plus Jakarta Sans', sans-serif;
+  background-color: #efe8da;
+  z-index: 1;
+}
